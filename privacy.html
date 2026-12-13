@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825672246886327" crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Privacy Policy for GoldenPath Guide — how we handle data, cookies, and third-party advertising on this website.">
@@ -70,6 +68,17 @@
 <h2>Your Rights (EEA / UK / California)</h2>
 <p>Depending on your location, you may have certain rights regarding your personal data, including the right to access, correct, or delete data, and the right to object to or restrict processing. To exercise these rights, please contact us using the details on our <a href="contact.html">contact page</a>.</p>
 
+
+<h2>Data Retention</h2>
+<p>We keep contact messages only as long as needed to answer them, and in practice no longer than twelve months. Server logs and analytics data are retained on the schedule of the provider that supplies them, typically between 14 and 26 months. We do not maintain a customer database, because this site does not sell anything.</p>
+
+<h2>Who Is Responsible for Your Data</h2>
+<p>GoldenPath Guide is an independent, informational publication and is the controller of the limited data described above. Privacy questions and requests can be sent to <a href="mailto:caltravelguide.contact@gmail.com">caltravelguide.contact@gmail.com</a> and are answered within 30 days.</p>
+
+<h2>Advertising Cookies</h2>
+<p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and other sites on the internet. Users may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>.</p>
+<p>Where consent is required by law, advertising cookies are used only after consent is given. Consent can be withdrawn at any time by clearing this site's cookies in your browser.</p>
+
 <h2>Children's Privacy</h2>
 <p>The Site is not directed at children under the age of 13, and we do not knowingly collect personal information from children under 13.</p>
 
@@ -117,5 +126,20 @@ document.addEventListener('click',function(e){
     document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
   }
 });
+</script>
+<div id="cknote" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;
+background:#1a2740;color:#dfe6f2;font:13px/1.55 -apple-system,'Noto Sans KR',sans-serif;
+padding:11px 16px;display:none;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 -2px 14px rgba(0,0,0,.22)">
+<span style="flex:1;min-width:240px">This site uses cookies for analytics and, where ads are shown, for advertising.
+<a href="/privacy.html" style="color:#e0c168;text-decoration:underline">Privacy policy</a></span>
+<button onclick="(function(){localStorage.setItem('ck','1');document.getElementById('cknote').style.display='none';})()"
+style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 16px;font:700 12.5px/1 inherit;cursor:pointer">Got it</button>
+</div>
+<script>
+(function(){try{
+  if(localStorage.getItem('ck')) return;
+  var b=document.getElementById('cknote');
+  if(b){ b.style.display='flex'; }
+}catch(e){}})();
 </script>
 </body></html>
