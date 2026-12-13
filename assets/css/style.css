@@ -113,3 +113,7 @@ nav.catbar .dropdown a b{color:var(--navy)}
 @media(max-width:640px){.tbl table{font-size:12.5px;min-width:480px}}
 
 .note-checked{margin:26px 0 8px;padding:14px 16px;background:#f7f5ef;border-left:3px solid #b8892f;font-size:13.5px;line-height:1.7;color:#4a4f55}
+
+.hero-fig{margin:18px 0 26px}
+.hero-fig img{width:100%;height:auto;display:block;border-radius:10px}
+.hero-fig figcaption{margin-top:7px;font-size:12px;color:#8a8f96;line-height:1.5}
