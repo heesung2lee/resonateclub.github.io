@@ -105,5 +105,9 @@ nav.catbar .dropdown a:hover{background:var(--cream);color:var(--gold);font-weig
 nav.catbar .dropdown a b{color:var(--navy)}
 
 @media(max-width:640px){.post{padding:20px 16px}.layout>*{min-width:0}table{font-size:13px}blockquote{margin-left:0;margin-right:0}}
-.byline{white-space:nowrap}
+.byline{display:block;margin-top:2px;font-size:.92em;white-space:nowrap}
 .byline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+.tbl table{margin:0;min-width:520px}
+@media(max-width:640px){.tbl table{font-size:12.5px;min-width:480px}}
