@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Allow: /assets/
-Disallow: /files/
-Disallow: /tech/
-
 
 Sitemap: https://resonateclub.com/sitemap.xml
