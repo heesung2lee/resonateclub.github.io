@@ -105,3 +105,5 @@ nav.catbar .dropdown a:hover{background:var(--cream);color:var(--gold);font-weig
 nav.catbar .dropdown a b{color:var(--navy)}
 
 @media(max-width:640px){.post{padding:20px 16px}.layout>*{min-width:0}table{font-size:13px}blockquote{margin-left:0;margin-right:0}}
+.byline{white-space:nowrap}
+.byline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
