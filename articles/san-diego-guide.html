@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="San Diego: La Jolla, Balboa Park, Beaches &amp; Gaslamp">
 <meta property="og:description" content="Explore San Diego, California's laid-back coastal city. Top attractions include La Jolla, Balboa Park, Mission Beach, the Gaslamp Quarter, plus">
-<meta property="og:image" content="../images/san-diego-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/san-diego-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/san-diego-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="San Diego: La Jolla, Balboa Park, Beaches &amp; Gaslamp">
 <meta name="twitter:description" content="Explore San Diego, California's laid-back coastal city. Top attractions include La Jolla, Balboa Park, Mission Beach, the Gaslamp Quarter, plus">
-<meta name="twitter:image" content="../images/san-diego-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/san-diego-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -93,12 +93,12 @@
 
 <h2>Who San Diego suits, and where it goes wrong</h2>
 <p>San Diego rewards slow travel and punishes itineraries. Almost everything worth doing is outdoors, weather-dependent, and spread along thirty miles of coast.</p>
-<ul><li><b>Suits</b> families, first-time visitors, and anyone who wants a base without a car for part of the trip. The coastal strip is walkable in pieces.</li><li><b>Does not suit</b> travellers who want density. There is no single centre; La Jolla, Balboa Park, downtown and the beaches are separate trips.</li><li><b>Goes wrong in the afternoon.</b> The zoo and the parks are morning places. Booking an afternoon entry and a sunset beach in the same day means neither happens properly.</li></ul>
+<ul><li><b>Suits</b> families, first-time visitors, and anyone who wants a base without a car for part of the trip. The coastal strip is walkable in pieces.</li><li><b>Does not suit</b> travelers who want density. There is no single center; La Jolla, Balboa Park, downtown and the beaches are separate trips.</li><li><b>Goes wrong in the afternoon.</b> The zoo and the parks are morning places. Booking an afternoon entry and a sunset beach in the same day means neither happens properly.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Settle these first</h3>
-<ol><li>Which neighbourhood are you sleeping in — beach, downtown or park? This decides everything else.</li><li>Are you buying a multi-park or multi-day ticket, or paying per visit? The maths only works if you actually go twice.</li><li>Is the car for the whole trip or only the park days? Downtown parking changes the answer.</li></ol>
+<ol><li>Which neighborhood are you sleeping in — beach, downtown or park? This decides everything else.</li><li>Are you buying a multi-park or multi-day ticket, or paying per visit? The math only works if you actually go twice.</li><li>Is the car for the whole trip or only the park days? Downtown parking changes the answer.</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.sandiego.org/" target="_blank" rel="noopener nofollow">San Diego Tourism Authority</a></li></ul>
 <p>Driving up the coast instead of inland, <a href="laguna-beach.html">Laguna Beach</a> is the first town that feels genuinely different from San Diego: a set of coves rather than one long strand.</p>
 
@@ -131,16 +131,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

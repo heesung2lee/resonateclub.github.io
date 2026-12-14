@@ -21,13 +21,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Catalina Island Guide">
 <meta property="og:description" content="Avalon &amp; Two Harbors, the landmark theater building, zipline eco-tour, bison expedition, glass-bottom boat and how to get there.">
-<meta property="og:image" content="../images/catalina-harbor-1.webp">
+<meta property="og:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/catalina-island-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Catalina Island Guide">
 <meta name="twitter:description" content="Avalon &amp; Two Harbors, the landmark theater building, zipline, bison expedition and glass-bottom boat.">
-<meta name="twitter:image" content="../images/catalina-harbor-1.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -85,7 +85,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.catalinaconservancy.org/" target="_blank" rel="noopener nofollow">Catalina Conservancy</a></li></ul>
 
 <h2>The island rewards the people who stay</h2>
@@ -99,7 +99,7 @@
 <ul>
 <li><a href="san-diego-guide.html">San Diego</a> &mdash; ferry from Dana Point or Long Beach · La Jolla, Balboa Park and the beaches</li>
 <li><a href="catalina-island-getaway.html">Catalina Island Getaway</a> &mdash; same island, different trip · how to stay rather than visit</li>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; ferry from San Pedro or Long Beach · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; ferry from San Pedro or Long Beach · the basin&rsquo;s centers and how to move between them</li>
 </ul>
 <p>A trip that adds one of these is usually better than a trip that adds a fourth day in the same place.</p>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="los-angeles-guide.html">Los Angeles</a><br><a href="catalina-island-getaway.html">Catalina Island Getaway</a><br><a href="beaches-california-guide.html">California Beaches</a></div>
@@ -133,16 +133,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

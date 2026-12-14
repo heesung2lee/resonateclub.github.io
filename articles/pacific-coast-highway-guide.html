@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pacific Coast Highway Guide: Highway 1, Big Sur &amp; Best Stops">
 <meta property="og:description" content="Plan the iconic California Pacific Coast Highway drive from Santa Monica to San Francisco.">
-<meta property="og:image" content="../images/pacific-coast-highway-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/pacific-coast-highway-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/pacific-coast-highway-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pacific Coast Highway Guide: Highway 1, Big Sur &amp; Best Stops">
 <meta name="twitter:description" content="Plan the iconic California Pacific Coast Highway drive from Santa Monica to San Francisco.">
-<meta name="twitter:image" content="../images/pacific-coast-highway-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/pacific-coast-highway-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -40,7 +40,7 @@
 <div class="cat">Destinations</div><h1>Pacific Coast Highway Guide: Highway 1, Big Sur &amp; Best Stops</h1>
 <div class="meta">Updated AUGUST 2026 · GoldenPath Guide</div> <span class="byline">By <a href="/author.html" rel="author">H.S. Lee</a></span><br><img width="1080" height="608" src="../images/pacific-coast-highway-guide.webp" alt="Big Sur Pacific Coast Highway coastal cliffs" loading="lazy">
 
-<p>You come around a bend south of Monterey and the road just — stops. Not stops in traffic. Stops in the sense that the view takes the steering out of your hands. The Bixby Bridge arcs a single span across a chasm, the ocean white-foamed a hundred feet below, and for a second you forget you are supposed to be driving. That is the Pacific Coast Highway, signed for most of its length as <b>Highway 1</b>, and it runs the edge of the continent for hundreds of miles — surf beaches, sea cliffs, fishing towns, and some of the most-photographed horizons in North America.</p>
+<p>You come around a bend south of Monterey and the road simply stops. Not stops in traffic. Stops in the sense that the view takes the steering out of your hands. The Bixby Bridge arcs a single span across a chasm, the ocean white-foamed a hundred feet below, and for a second you forget you are supposed to be driving. That is the Pacific Coast Highway, signed for most of its length as <b>Highway 1</b>, and it runs the edge of the continent for hundreds of miles — surf beaches, sea cliffs, fishing towns, and some of the most-photographed horizons in North America.</p>
 
 <h2>Route Overview</h2>
 <p>Most first-timers drive the <b>Big Sur / central coast stretch</b>, usually between Santa Monica and San Francisco, a distance of roughly 450 miles. Four to six days gives you room to stop at will; two days is possible but feels like a delivery route. If you can stretch it, stretch it — the whole point is the pull-offs.</p>
@@ -99,7 +99,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">← Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li></ul>
 <p>The prettiest stop on the central coast is not on the highway itself — <a href="carmel-by-the-sea.html">Carmel-by-the-Sea</a> sits a few minutes off it, and Point Lobos just south of the village is the walk most people remember.</p>
 
@@ -138,16 +138,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

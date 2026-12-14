@@ -21,13 +21,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California with Kids: A Family Travel Guide">
 <meta property="og:description" content="California with kids: theme parks, gentle beaches, tide pools, aquariums, mountains and more.">
-<meta property="og:image" content="../images/family-california-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/family-california-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/family-california-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California with Kids: A Family Travel Guide">
 <meta name="twitter:description" content="California with kids: theme parks, gentle beaches, tide pools, aquariums, mountains and more.">
-<meta name="twitter:image" content="../images/family-california-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/family-california-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -76,7 +76,7 @@
 <li><b>Hollywood &amp; Universal</b> &mdash; pair a park day with the Hollywood walk, Griffith Park and the natural-history calm of the La Brea Tar Pits.</li>
 <li><b>San Diego</b> &mdash; SeaWorld, the zoo and Legoland sit close to La Jolla&rsquo;s beaches and Balboa Park.</li>
 </ul>
-<div class="tip"><b>Money &amp; time saver:</b> Two-park or multi-day passes are usually better value, and weekday visits cut lines dramatically. Build a rest day into the middle &mdash; a beach or pool day keeps little travellers from burning out.</div>
+<div class="tip"><b>Money &amp; time saver:</b> Two-park or multi-day passes are usually better value, and weekday visits cut lines dramatically. Build a rest day into the middle &mdash; a beach or pool day keeps little travelers from burning out.</div>
 <h2>Nights Under the Stars</h2>
 <p>Traveling with kids is an exercise in balance, and California is built for it. Theme parks, beaches, creatures, and mountains sit close enough that you can mix a busy day with a slow one — a morning of thrills, a sandy afternoon, an evening of s'mores under a dark, star-filled sky. Keep the pace gentle, keep the snacks handy, and let the wonder do the heavy lifting.</p>
 <p>Because here is the truth no one tells you about family travel: the itinerary is a nice-to-have, but the memory is what lasts. The sand in the car, the salt on the skin, the story your child will tell for years — that is what you are actually bringing home. California gives you more of it than almost anywhere, and it gives it generously, every single day you are out there together.</p>
@@ -85,7 +85,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">← Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visittheusa.com/" target="_blank" rel="noopener nofollow">Visit The USA</a></li></ul>
 
 <h2>Family trips fail on the second day</h2>
@@ -113,16 +113,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

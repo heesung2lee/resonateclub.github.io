@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pebble Beach Golf Links">
 <meta property="og:description" content="A guide to playing Pebble Beach Golf Links: the iconic seaside holes along Stillwater Cove, the resort booking reality, and practical tips for">
-<meta property="og:image" content="../images/pebble-beach-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/pebble-beach-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/pebble-beach-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pebble Beach Golf Links">
 <meta name="twitter:description" content="A guide to playing Pebble Beach Golf Links: the iconic seaside holes along Stillwater Cove, the resort booking reality, and practical tips for">
-<meta name="twitter:image" content="../images/pebble-beach-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/pebble-beach-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -80,7 +80,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.pebblebeach.com/" target="_blank" rel="noopener nofollow">Pebble Beach Company</a></li></ul>
 
 <h2>The booking reality, before the dream</h2>
@@ -131,16 +131,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

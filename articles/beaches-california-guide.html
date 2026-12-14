@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Beaches: NorCal vs SoCal, Best Months and Safety">
 <meta property="og:description" content="California beaches compared: Northern and Southern coast, which months work, family and surf spots, water safety and what to check before you drive out.">
-<meta property="og:image" content="../images/beaches-california-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/beaches-california-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/beaches-california-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Best California Beaches: NorCal vs SoCal + Safety Guide">
 <meta name="twitter:description" content="Discover the best beaches in California. Compare Northern and Southern California beaches, top family and surf spots, and essential water and shark">
-<meta name="twitter:image" content="../images/beaches-california-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/beaches-california-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -96,7 +96,7 @@
 </ul>
 
 <h2>Surf Culture &amp; the Beach Towns That Live It</h2>
-<p>California gave the world modern surfing, and a string of towns still treat the waves as the centre of daily life. Drive the coast and you&rsquo;ll find salt-tousled communities where the wetsuit is worn as often as a jacket.</p>
+<p>California gave the world modern surfing, and a string of towns still treat the waves as the center of daily life. Drive the coast and you&rsquo;ll find salt-tousled communities where the wetsuit is worn as often as a jacket.</p>
 <ul>
 <li><b>Huntington Beach</b> &mdash; &ldquo;Surf City USA,&rdquo; home to the US Open of Surfing and a proud surf-and-sand culture.</li>
 <li><b>Santa Cruz</b> &mdash; a laid-back boardwalk-and-breakwater spot with a classic break at Steamer Lane.</li>
@@ -118,7 +118,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">← Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li></ul>
 
 <h2>Choosing a beach is choosing a climate</h2>
@@ -146,16 +146,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

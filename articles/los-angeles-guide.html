@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Los Angeles Guide: Hollywood, Griffith &amp; Culture">
 <meta property="og:description" content="Explore Los Angeles, California's sprawling entertainment capital.">
-<meta property="og:image" content="../images/los-angeles-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/los-angeles-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/los-angeles-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Los Angeles Guide: Hollywood, Griffith &amp; Culture">
 <meta name="twitter:description" content="Explore Los Angeles, California's sprawling entertainment capital.">
-<meta name="twitter:image" content="../images/los-angeles-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/los-angeles-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -75,15 +75,15 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&#8592; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.discoverlosangeles.com/" target="_blank" rel="noopener nofollow">Discover Los Angeles (official city tourism)</a></li></ul>
 <p>When the city gets loud, <a href="malibu.html">Malibu</a> is the nearest thing to a coast road out of it — twenty-one miles of beaches on one highway, and a different pace entirely.</p>
 
 <h2>Los Angeles is not one place</h2>
-<p>The city is a set of centres joined by freeways. A plan that treats it as walkable will fail by noon.</p>
-<ul><li><b>Suits</b> one neighbourhood per half-day, with the car parked once.</li><li><b>Does not suit</b> a list of five attractions spread across the basin in one day.</li><li><b>Goes wrong</b> between 3 and 7 p.m., when every route between two points is the wrong one.</li></ul>
+<p>The city is a set of centers joined by freeways. A plan that treats it as walkable will fail by noon.</p>
+<ul><li><b>Suits</b> one neighborhood per half-day, with the car parked once.</li><li><b>Does not suit</b> a list of five attractions spread across the basin in one day.</li><li><b>Goes wrong</b> between 3 and 7 p.m., when every route between two points is the wrong one.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
-<ol><li>Which neighbourhood are you in this morning, and which this afternoon?</li><li>Have you checked the drive time at the hour you will actually travel?</li><li>Where does the car sleep, and what does it cost?</li></ol>
+<ol><li>Which neighborhood are you in this morning, and which this afternoon?</li><li>Have you checked the drive time at the hour you will actually travel?</li><li>Where does the car sleep, and what does it cost?</li></ol>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
@@ -114,16 +114,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

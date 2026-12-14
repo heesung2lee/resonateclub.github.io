@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gray Whale Migration: Watching Season in California">
 <meta property="og:description" content="Watch gray whales migrate up the California coast each winter and spring, then celebrate the March Mendocino Whale Festival across four harbor towns.">
-<meta property="og:image" content="../images/gray-whale-migration.webp">
+<meta property="og:image" content="https://resonateclub.com/images/gray-whale-migration.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/gray-whale-migration.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gray Whale Migration: Watching Season in California">
 <meta name="twitter:description" content="Watch gray whales migrate up the California coast each winter and spring, then celebrate the March Mendocino Whale Festival across four harbor towns.">
-<meta name="twitter:image" content="../images/gray-whale-migration.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/gray-whale-migration.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -40,7 +40,7 @@
 <div class="cat">Destinations</div><h1>Gray Whale Migration: Watching Season in California</h1>
 <div class="meta">Updated AUGUST 2026 · GoldenPath Guide</div> <span class="byline">By <a href="/author.html" rel="author">H.S. Lee</a></span><br><img width="1080" height="718" src="../images/gray-whale-migration.webp" alt="Gray whale spouting off the California coast" loading="lazy">
 
-<p>Winter and spring along the California coast bring a huge, humbling sound from the sea. Between <b>November and April</b>, gray whales that wintered in the warm lagoons of Mexico surge back north toward the Bering Sea of Alaska — a round trip of up to <b>10,000 miles</b>. Timing your visit with this migration is one of the great wildlife spectacles California has to offer &mdash; the kind you sense more than see at first, a dark shape breaking the grey.</p>
+<p>Winter and spring along the California coast bring a huge, humbling sound from the sea. Between <b>November and April</b>, gray whales that wintered in the warm lagoons of Mexico surge back north toward the Bering Sea of Alaska — a round trip of up to <b>10,000 miles</b>. Timing your visit with this migration is one of the great wildlife spectacles California has to offer &mdash; the kind you sense more than see at first, a dark shape breaking the gray.</p>
 <p class="note-checked"><b>About the figures on this page.</b> Prices and hours were checked in December 2026 and change over time. Where a number is given as a range it reflects what visitors usually pay, not a quote. Confirm on the venue’s own page before you book.</p>
 
 
@@ -73,12 +73,12 @@
 
 <h2>Southbound and northbound are different seasons</h2>
 <p>The whales pass twice a year in opposite directions. Which direction you watch decides which month you visit.</p>
-<ul><li><b>Suits</b> travellers who pick a window by direction and accept weather risk.</li><li><b>Does not suit</b> anyone treating a sighting as guaranteed. Shore watching is a long odds game.</li><li><b>Goes wrong</b> when a boat tour is booked without checking the sea state.</li></ul>
+<ul><li><b>Suits</b> travelers who pick a window by direction and accept weather risk.</li><li><b>Does not suit</b> anyone treating a sighting as guaranteed. Shore watching is a long odds game.</li><li><b>Goes wrong</b> when a boat tour is booked without checking the sea state.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Which direction is migrating during your dates?</li><li>What is the operator's cancellation policy for rough seas?</li><li>Do you have a shore-based backup viewpoint?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.fisheries.noaa.gov/species/gray-whale" target="_blank" rel="noopener nofollow">NOAA Fisheries — Gray Whale</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
@@ -108,16 +108,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

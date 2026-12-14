@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Golf Road Trip">
 <meta property="og:description" content="Routes that combine iconic coastal courses, desert golf and scenic stops, from Monterey to San Diego and the desert.">
-<meta property="og:image" content="../images/california-golf-road-trip.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-golf-road-trip.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-golf-road-trip.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Golf Road Trip">
 <meta name="twitter:description" content="Routes that combine iconic coastal courses, desert golf and scenic stops.">
-<meta name="twitter:image" content="../images/california-golf-road-trip.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-golf-road-trip.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -99,7 +99,7 @@
 <ol><li>Which single round matters most? Book that one first, and route the rest around it.</li><li>How far is the longest single drive, and does anyone in the car object to it?</li><li>What happens on the day it rains — is there a non-golf plan that does not require an hour of driving?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.scga.org/" target="_blank" rel="noopener nofollow">Southern California Golf Association</a></li></ul>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="road-trip-california-guide.html">The Ultimate California Road Trip</a><br><a href="best-playable-california-golf-courses.html">Best Playable Courses in California</a><br><a href="palm-springs-golf.html">Palm Springs &amp; Desert Golf</a></div>
 </article>
@@ -132,16 +132,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

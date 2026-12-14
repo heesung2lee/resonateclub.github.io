@@ -16,13 +16,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Top 5 Prestigious Public Courses in California">
 <meta property="og:description" content="The five most prestigious public golf courses in California, with honest notes on difficulty and planning.">
-<meta property="og:image" content="../images/pebble-beach-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/pebble-beach-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/top5-prestigious-california-public-courses.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Top 5 Prestigious Public Courses in California">
 <meta name="twitter:description" content="The five most prestigious public golf courses in California, with honest notes on difficulty and planning.">
-<meta name="twitter:image" content="../images/pebble-beach-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/pebble-beach-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -76,7 +76,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.usga.org/" target="_blank" rel="noopener nofollow">USGA</a></li></ul>
 
 <h2>Access, not prestige, decides which you can play</h2>
@@ -114,16 +114,25 @@
 </footer>
 <script>
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

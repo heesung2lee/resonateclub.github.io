@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Movie Locations: Studios &amp; Film Spots">
 <meta property="og:description" content="California movie locations tour: Hollywood studios, Bradbury Building, Griffith Observatory, Vasquez Rocks, Alabama Hills, Route 66 and Disneyland.">
-<meta property="og:image" content="../images/movie-locations-tour.webp">
+<meta property="og:image" content="https://resonateclub.com/images/movie-locations-tour.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/movie-locations-tour.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Movie Locations: Studios &amp; Film Spots">
 <meta name="twitter:description" content="California movie locations tour: Hollywood studios, Bradbury Building, Griffith Observatory, Vasquez Rocks, Alabama Hills, Route 66 and Disneyland.">
-<meta name="twitter:image" content="../images/movie-locations-tour.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/movie-locations-tour.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -66,7 +66,7 @@
 
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">← Browse more California guides</a></div>
 <h2>Studio Tour Prices &amp; Booking Windows</h2>
-<p>Studio tours span half a day and real money. Universal Studios Hollywood day tickets run roughly $110–$150 depending on the date, with Express upgrades near double that; the studio tram portion lasts about 60 minutes. Paramount's guided lot tour runs close to 2 hours and typically costs around $100–$125 per per-person. Tour slots open 30–90 days ahead and weekend times sell out first, so lock dates early. Guests pass through airport-style screening, and large bags stay in lockers. Pair a morning lot tour with an afternoon at a nearby landmark — the Bradbury Building sits about 20 minutes southeast of Paramount in light traffic — and the day splits naturally.</p>
+<p>Studio tours span half a day and real money. Universal Studios Hollywood day tickets run roughly $110–$150 depending on the date, with Express upgrades near double that; the studio tram portion lasts about 60 minutes. Paramount's guided lot tour runs close to 2 hours and typically costs around $100–$125 per person. Tour slots open 30–90 days ahead and weekend times sell out first, so lock dates early. Guests pass through airport-style screening, and large bags stay in lockers. Pair a morning lot tour with an afternoon at a nearby landmark — the Bradbury Building sits about 20 minutes southeast of Paramount in light traffic — and the day splits naturally.</p>
 <h2>Free Locations &amp; Desert Drive Times</h2>
 <p>Many landmarks cost nothing beyond parking. Griffith Observatory charges no entry fee (planetarium shows excepted), though its lots fill by midday and a DASH bus from the Vermont/Sunset rail station skips the jam. The Bradbury Building's atrium admits visitors free during office hours, Angels Flight rides cost $1 each way, and Vasquez Rocks county park charges no entry fee. Driving times set expectations: Hollywood to Vasquez Rocks takes 45–60 minutes, Vasquez Rocks to Lone Pine and the Alabama Hills runs 3.5–4 hours, and Lone Pine back to Los Angeles spans about 4 hours. Fuel up before the Owens Valley stretch, where stations thin out, and carry a gallon of water per person in summer months.</p>
 
@@ -77,7 +77,7 @@
 <ol><li>Which studio tour is bookable for your date?</li><li>Which locations are free and within walking distance of each other?</li><li>Does a premiere or event close the area on your day?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.film.ca.gov/" target="_blank" rel="noopener nofollow">California Film Commission</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
@@ -108,16 +108,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

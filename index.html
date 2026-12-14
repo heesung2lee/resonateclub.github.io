@@ -110,7 +110,7 @@
 <a class="card" id="card-gold-country-road-trip" href="articles/gold-country-road-trip.html"><div class="body"><div class="cat">Road Trips</div><h3>Gold Country Road Trip</h3><p class="ex">California's 1849 mining towns, apple orchards and the backroads that linked the Gold Rush.</p><div class="meta">Route 49</div></div></a>
 <a class="card" id="card-route-66-california" href="articles/route-66-california.html"><div class="body"><div class="cat">Road Trips</div><h3>Route 66 in California</h3><p class="ex">The Golden State's stretch of the Mother Road — historic stops on the centennial.</p><div class="meta">Get your kicks</div></div></a>
 <a class="card" id="card-mammoth-lakes-guide" href="articles/mammoth-lakes-guide.html"><div class="body"><div class="cat">Destinations</div><h3>Mammoth Lakes</h3><p class="ex">A year-round alpine base — skiing, hiking and mountain lakes in the Eastern Sierra.</p><div class="meta">High country</div></div></a>
-<a class="card" id="card-santa-barbara-guide" href="articles/santa-barbara-guide.html"><div class="body"><div class="cat">Destinations</div><h3>Santa Barbara</h3><p class="ex">Spanish-colonade charm, a relaxed coast and wine country just inland.</p><div class="meta">American Riviera</div></div></a>
+<a class="card" id="card-santa-barbara-guide" href="articles/santa-barbara-guide.html"><div class="body"><div class="cat">Destinations</div><h3>Santa Barbara</h3><p class="ex">Spanish-colonnade charm, a relaxed coast and wine country just inland.</p><div class="meta">American Riviera</div></div></a>
 <a class="card" id="card-best-playable-california-golf-courses" href="articles/best-playable-california-golf-courses.html"><div class="body"><div class="cat">Golf</div><h3>Best Playable Courses</h3><p class="ex">California's top-ranked courses you can actually book — from Pebble Beach to affordable hidden gems.</p><div class="meta">Book a round</div></div></a>
 <a class="card" id="card-pga-west-stadium" href="articles/pga-west-stadium.html"><div class="body"><div class="cat">Golf</div><h3>PGA West Stadium</h3><p class="ex">Pete Dye's desert monster and the famous island-green 17th — the round that made desert golf famous.</p><div class="meta">Play it</div></div></a>
 <a class="card" id="card-san-francisco-guide" href="articles/san-francisco-guide.html"><div class="body"><div class="cat">Destinations</div><h3>San Francisco</h3><p class="ex">Golden Gate views, neighborhood food streets and the foggy waterfront — how to spend three days well.</p><div class="meta">Bay Area</div></div></a>
@@ -138,16 +138,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

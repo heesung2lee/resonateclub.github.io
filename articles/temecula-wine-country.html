@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Temecula Wine Country: Wineries &amp; How the Wine Is Made">
 <meta property="og:description" content="Temecula wine country explained: how the region makes its wine, how tastings work, which parts of the valley to visit and when to go.">
-<meta property="og:image" content="../images/temecula-wine-country.webp">
+<meta property="og:image" content="https://resonateclub.com/images/temecula-wine-country.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/temecula-wine-country.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Temecula Wine Country: Wineries &amp; How the Wine Is Made">
 <meta name="twitter:description" content="A guide to Temecula Valley wine country in Southern California: what to taste, how to plan a tasting day, and the golf courses nearby for combining">
-<meta name="twitter:image" content="../images/temecula-wine-country.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/temecula-wine-country.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -84,7 +84,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.temeculawines.org/" target="_blank" rel="noopener nofollow">Temecula Valley Winegrowers</a></li></ul>
 
 <h2>Tasting without driving</h2>
@@ -132,16 +132,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

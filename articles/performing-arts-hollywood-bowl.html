@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Performing Arts in California: Hollywood Bowl &amp; Concert Halls">
 <meta property="og:description" content="California performing arts guide: Hollywood Bowl, Greek Theatre, Disney Concert Hall, SF opera and symphony, plus summer festivals and al fresco">
-<meta property="og:image" content="../images/performing-arts-hollywood-bowl.webp">
+<meta property="og:image" content="https://resonateclub.com/images/performing-arts-hollywood-bowl.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/performing-arts-hollywood-bowl.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Performing Arts in California: Hollywood Bowl &amp; Concert Halls">
 <meta name="twitter:description" content="California performing arts guide: Hollywood Bowl, Greek Theatre, Disney Concert Hall, SF opera and symphony, plus summer festivals and al fresco">
-<meta name="twitter:image" content="../images/performing-arts-hollywood-bowl.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/performing-arts-hollywood-bowl.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -86,13 +86,13 @@
 <ol><li>Is the shuttle or park-and-ride running from a stop near where you are staying?</li><li>Are you in the boxes, the garden boxes or the benches — and does that change what you can bring in?</li><li>What time do gates open relative to the start, so the picnic is not rushed?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.hollywoodbowl.com/" target="_blank" rel="noopener nofollow">Hollywood Bowl</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 20&ndash;30 min · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 20&ndash;30 min · the basin&rsquo;s centers and how to move between them</li>
 <li><a href="tcl-chinese-theatre.html">TCL Chinese Theatre</a> &mdash; 10&ndash;15 min · the forecourt of stars on Hollywood Boulevard</li>
 <li><a href="pasadena-guide.html">Pasadena</a> &mdash; 30&ndash;45 min · Old Town, the Arroyo and the Rose Bowl</li>
 </ul>
@@ -117,16 +117,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');
