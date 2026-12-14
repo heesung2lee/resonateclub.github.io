@@ -29,7 +29,7 @@
 <header class="masthead"><div class="mhead-inner"><div class="site">GoldenPath <span>Guide</span></div>
 <div class="tag">Explore California &amp; Hawaii &mdash; Golf &middot; Wine &middot; Food &middot; Destinations</div></div></header>
 <nav class="catbar" aria-label="Site navigation"><div class="scroll"><a href="/">Home</a><a href="/articles/">All Articles</a><a href="/articles/all-golf.html">Golf</a><a href="/articles/all-wine-food.html">Food &amp; Drink</a><a href="/articles/all-cities.html">Cities</a><a href="/articles/all-parks.html">Nature &amp; Parks</a><a href="/articles/all-itineraries.html">Itineraries</a><a href="/articles/all-tips.html">Tips</a></div></nav>
-<div class="wrap" id="main"><div class="layout"><div>
+<div class="wrap" id="main" tabindex="-1"><div class="layout"><div>
 <article class="post">
 <div class="cat">Index</div>
 <h1>All Articles</h1>
@@ -144,5 +144,34 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
   var b=document.getElementById('cknote');
   if(b){ b.style.display='flex'; }
 }catch(e){}})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var drop=e.target.closest('.has-drop');
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  var isTopLevel=trigger && trigger.parentElement===drop;
+  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
+  if(isTopLevel && coarse && !drop.classList.contains('open')){
+    e.preventDefault();
+    drop.classList.add('open');
+    return;
+  }
+  drop.classList.add('open');
+});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');
+  if(!a) return;
+  var href=a.getAttribute('href');
+  if(!href || href.length<2) return;
+  var target=document.getElementById(href.slice(1));
+  if(!target) return;
+  e.preventDefault();
+  if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+  try{ target.focus({preventScroll:true}); }catch(err){ target.focus(); }
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(history.replaceState) history.replaceState(null,'',href);
+});
 </script>
 </body></html>
