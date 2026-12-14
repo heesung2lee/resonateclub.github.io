@@ -13,3 +13,9 @@ files/*.pdf
 files/*.py
 files/*.md
 files/*.bak*
+
+# never publish internal tooling or briefs
+_internal/
+_*.json
+*.sh
+*.md
