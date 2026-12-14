@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Riviera Country Club">
 <meta property="og:description" content="Riviera Country Club — one of California's most storied courses, host of the Genesis Invitational, and why it's so admired.">
-<meta property="og:image" content="../images/riviera-country-club.webp">
+<meta property="og:image" content="https://resonateclub.com/images/riviera-country-club.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/riviera-country-club.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Riviera Country Club">
 <meta name="twitter:description" content="Riviera Country Club — one of California's most storied courses, host of the Genesis Invitational.">
-<meta name="twitter:image" content="../images/riviera-country-club.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/riviera-country-club.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -84,13 +84,13 @@
 <ol><li>Is there a tournament week when spectators are admitted?</li><li>Which Los Angeles public courses are bookable for your dates?</li><li>Is the club visible from any public road or viewpoint?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.therivieracountryclub.com/" target="_blank" rel="noopener nofollow">Riviera Country Club</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 30&ndash;45 min · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 30&ndash;45 min · the basin&rsquo;s centers and how to move between them</li>
 <li><a href="tcl-chinese-theatre.html">TCL Chinese Theatre</a> &mdash; 45&ndash;60 min · the forecourt of stars on Hollywood Boulevard</li>
 <li><a href="malibu.html">Malibu</a> &mdash; 20&ndash;30 min · twenty-one miles of coast on one road</li>
 </ul>
@@ -126,16 +126,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

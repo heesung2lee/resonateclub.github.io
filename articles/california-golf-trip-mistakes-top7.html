@@ -16,13 +16,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Top 7 California Golf Trip Mistakes">
 <meta property="og:description" content="Overpacked schedules, wrong regions, booking errors, twilight traps, and dress code refusals.">
-<meta property="og:image" content="../images/california-golf-road-trip_2.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-golf-road-trip_2.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-golf-trip-mistakes-top7.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Top 7 California Golf Trip Mistakes">
 <meta name="twitter:description" content="Overpacked schedules, wrong regions, booking errors, twilight traps, and dress code refusals.">
-<meta name="twitter:image" content="../images/california-golf-road-trip_2.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-golf-road-trip_2.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -74,12 +74,12 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.scga.org/" target="_blank" rel="noopener nofollow">Southern California Golf Association</a></li></ul>
 
 <h2>The five that cost the most</h2>
 <p>Of the mistakes on this page, these are the ones that cannot be fixed once you are there.</p>
-<ul><li><b>Booking flights before the anchor tee time</b> — the tee sheet decides the dates, not the fare.</li><li><b>Playing the wrong tees</b> — it turns a good course into a long day for everyone behind you.</li><li><b>Building the trip around one famous round</b> — when it is unavailable, the whole plan has no centre.</li></ul>
+<ul><li><b>Booking flights before the anchor tee time</b> — the tee sheet decides the dates, not the fare.</li><li><b>Playing the wrong tees</b> — it turns a good course into a long day for everyone behind you.</li><li><b>Building the trip around one famous round</b> — when it is unavailable, the whole plan has no center.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Is the anchor round confirmed, and is the date locked?</li><li>Which tee box, and does it match the shortest hitter?</li><li>What is the fallback if the anchor round falls through?</li></ol>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="golf-season-california.html">Golf Season &amp; Weather</a><br><a href="packing-for-california.html">Packing</a><br><a href="torrey-pines-guide.html">Torrey Pines: South &amp; North</a><br><a href="pebble-beach-guide.html">Pebble Beach Golf Links</a></div>
@@ -112,16 +112,25 @@
 </footer>
 <script>
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

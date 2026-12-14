@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Skiing: Lake Tahoe, Mammoth &amp; Big Bear">
 <meta property="og:description" content="California ski guide: Lake Tahoe, Palisades Tahoe, Heavenly, Mammoth Mountain, Big Bear, Mt Shasta.">
-<meta property="og:image" content="../images/california-skiing.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-skiing.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-skiing.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Skiing: Lake Tahoe, Mammoth &amp; Big Bear">
 <meta name="twitter:description" content="California ski guide: Lake Tahoe, Palisades Tahoe, Heavenly, Mammoth Mountain, Big Bear, Mt Shasta.">
-<meta name="twitter:image" content="../images/california-skiing.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-skiing.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -72,12 +72,12 @@
 
 <h2>Tahoe or Mammoth depends on where you are coming from</h2>
 <p>The two resorts are excellent and rarely compared on the thing that decides the trip: the drive.</p>
-<ul><li><b>Tahoe suits</b> travellers arriving from the Bay Area or Sacramento, and anyone who wants a town as well as a mountain.</li><li><b>Mammoth suits</b> travellers from the south, and anyone prioritising terrain over nightlife.</li><li><b>Goes wrong</b> when day tickets are bought at the window. Multi-day and pass products change the cost far more than the resort choice does.</li></ul>
+<ul><li><b>Tahoe suits</b> travelers arriving from the Bay Area or Sacramento, and anyone who wants a town as well as a mountain.</li><li><b>Mammoth suits</b> travelers from the south, and anyone prioritising terrain over nightlife.</li><li><b>Goes wrong</b> when day tickets are bought at the window. Multi-day and pass products change the cost far more than the resort choice does.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Does your pass cover this resort, or are you buying day tickets?</li><li>Is chain control likely on the route in your month, and does your rental permit chains?</li><li>What is the current snow base at the elevation you will actually ski?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.bigbearmountainresort.com/" target="_blank" rel="noopener nofollow">Big Bear Mountain Resort</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
@@ -107,16 +107,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

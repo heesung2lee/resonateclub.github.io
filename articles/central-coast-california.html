@@ -13,21 +13,17 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Central Coast: Monterey to Santa Barbara","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this guide up to date?","acceptedAnswer":{"@type":"Answer","text":"GoldenPath Guide articles are reviewed and updated regularly. Always confirm hours, prices, and policies with official sources before travel."}},
-{"@type":"Question","name":"Does GoldenPath book trips?","acceptedAnswer":{"@type":"Answer","text":"No. GoldenPath Guide is an independent informational resource. We do not sell travel, make reservations, or act as a tour operator."}},
-{"@type":"Question","name":"How do I get to Catalina Island?","acceptedAnswer":{"@type":"Answer","text":"The Catalina Express ferry runs from Long Beach, San Pedro and Dana Point. There are also private boat and helicopter options."}},
-{"@type":"Question","name":"Is a day trip enough?","acceptedAnswer":{"@type":"Answer","text":"A day trip covers a lot, but an overnight stay lets you experience Avalon's relaxed evening pace, the beach clubs and the wildlife tours."}}]}</script>
+
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Central Coast: Monterey to Santa Barbara">
 <meta property="og:description" content="Monterey to Santa Barbara: two bases, one coast road, when the whales pass, and how to combine coast with wine country.">
-<meta property="og:image" content="../images/catalina-harbor-1.webp">
+<meta property="og:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/central-coast-california.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Central Coast: Monterey to Santa Barbara">
 <meta name="twitter:description" content="The California Central Coast from Monterey to Santa Barbara: what to base on, how the drives work, when the whales pass, and how to combine coast with wine.">
-<meta name="twitter:image" content="../images/catalina-harbor-1.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -64,7 +60,7 @@
 </ul>
 
 <h2>The two things that surprise people</h2>
-<p>First, the water is cold. This is not a swimming coast in the Southern California sense; it is a walking, watching and surfing coast. Second, the towns are small. San Luis Obispo and Santa Barbara have real centres; most of the places between them do not, and a shopping afternoon is not what the coast is for.</p>
+<p>First, the water is cold. This is not a swimming coast in the Southern California sense; it is a walking, watching and surfing coast. Second, the towns are small. San Luis Obispo and Santa Barbara have real centers; most of the places between them do not, and a shopping afternoon is not what the coast is for.</p>
 
 <h2>Combining this region with the next one</h2>
 <p>South is the desert, inland and up: from Santa Barbara, the route over the mountains leads toward the Coachella Valley and eventually Joshua Tree, which is a different climate within the same state and a different packing list entirely. Crossing from coast to desert in one day is doable and abrupt — the temperature change across the range is the largest single jump on any California route.</p>
@@ -77,7 +73,7 @@
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Is Highway 1 open through Big Sur on your dates, and is there a closure notice?</li><li>Which two bases are you sleeping in, and how long is the drive between them?</li><li>Is it whale season, and are you booking a boat or watching from shore?</li></ol>
 <h2>Official sources</h2>
-<p>For hours, closures and booking rules, these are the authoritative pages — this page summarises and does not replace them.</p>
+<p>For hours, closures and booking rules, these are the authoritative pages — this page summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li><li><a href="https://www.slocal.com/" target="_blank" rel="noopener nofollow">Visit SLO CAL</a></li><li><a href="https://santabarbaraca.com/" target="_blank" rel="noopener nofollow">Visit Santa Barbara</a></li><li><a href="https://www.carmelcalifornia.com/" target="_blank" rel="noopener nofollow">Carmel-by-the-Sea visitors bureau</a></li></ul>
 
 <h2>The guides for this region</h2>
@@ -120,16 +116,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

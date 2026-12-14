@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://resonateclub.com/articles/california-family-activities.html">
 <title>California Family Activities: Theme Parks, Zoos &amp; Beaches</title>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"California Family Activities Guide: Theme Parks, Beaches &amp; More","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-09-27"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"California Family Activities Guide: Theme Parks, Beaches & More","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-09-27"}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is this guide up to date?","acceptedAnswer":{"@type":"Answer","text":"GoldenPath Guide articles are reviewed and updated regularly. Always confirm hours, prices, and policies with official sources before travel."}},
@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Family Activities: Theme Parks, Zoos &amp; Beaches">
 <meta property="og:description" content="Discover family-friendly California attractions: Disneyland, theme parks, beaches, San Diego Zoo, Monterey Bay Aquarium, museums and outdoor">
-<meta property="og:image" content="../images/california-family-activities.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-family-activities.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-family-activities.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Family Activities: Theme Parks, Zoos &amp; Beaches">
 <meta name="twitter:description" content="Discover family-friendly California attractions: Disneyland, theme parks, beaches, San Diego Zoo, Monterey Bay Aquarium, museums and outdoor">
-<meta name="twitter:image" content="../images/california-family-activities.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-family-activities.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -73,7 +73,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">&larr; Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li></ul>
 
 <h2>Theme park days are not interchangeable</h2>
@@ -101,16 +101,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Monterey Peninsula Golf Trip">
 <meta property="og:description" content="Pebble Beach, Spyglass Hill, Spanish Bay and budget Pacific Grove on one stretch of California coastline, plus itinerary tips.">
-<meta property="og:image" content="../images/monterey-peninsula-golf-trip.webp">
+<meta property="og:image" content="https://resonateclub.com/images/monterey-peninsula-golf-trip.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/monterey-peninsula-golf-trip.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Monterey Peninsula Golf Trip">
 <meta name="twitter:description" content="Pebble Beach, Spyglass Hill, Spanish Bay and budget Pacific Grove on one stretch of California coastline.">
-<meta name="twitter:image" content="../images/monterey-peninsula-golf-trip.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/monterey-peninsula-golf-trip.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -73,7 +73,7 @@
 <p>Monterey is about a two-hour drive south from San Francisco along the coast, or a similar distance north from Big Sur. The Monterey Regional Airport plus nearby San Jose and San Francisco make it easy to reach by air too. A car is essential for getting between the courses and towns. By the time the fog rolls back off the bay, the reason people plan whole trips around a single tee time becomes obvious.</p>
 
 <h2>Pebble Beach: Rates, Caddies and Booking Windows</h2>
-<p>Pebble Beach Golf Links charges non-resort guests above $600 per round, with resort guests booking up to 18 months ahead and a same-day waitlist absorbing cancellations. The resort-stay requirement historically applied to prime advance times; day-play windows open closer in and reward flexible travelers who call the week of the trip. Caddies run about $100 per bag plus gratuity — resort policy expects walking caddies or fore-caddies for most groups — and the reads on the cliffside greens justify every dollar for first-timers. Rental sets from the pro shop run $100-plus for current premium clubs. The practice facility and putting green open early; arrive 90 minutes before the tee time to calibrate to poa annua speeds. Replay rounds same-day run at reduced rates when space allows. Skip the merchandise-ahead-of-proof approach: play first, then buy the logo gear with the scorecard memory attached.</p>
+<p>Pebble Beach Golf Links charges non-resort guests above $600 per round, with resort guests booking up to 18 months ahead and a same-day waitlist absorbing cancellations. The resort-stay requirement historically applied to prime advance times; day-play windows open closer in and reward flexible travelers who call the week of the trip. Caddies run about $100 per bag plus gratuity — resort policy expects walking caddies or fore-caddies for most groups — and the reads on the cliffside greens justify every dollar for first-timers. Rental sets from the pro shop run $100-plus for current premium clubs. The practice facility and putting green open early; arrive 90 minutes before the tee time to calibrate to poa annua speeds. Replay rounds same-day run at reduced rates when space allows. Skip the logo shop until you have played with the scorecard memory attached.</p>
 <h2>Spyglass Hill, Spanish Bay and Del Monte</h2>
 <p>Spyglass Hill, near $475, opens with five ocean holes then turns into Del Monte Forest pines — the first five demand the camera, the back thirteen demand the long game. Spanish Bay near $350 plays links-style along the dunes with evening bagpiper closings; afternoon marine-layer winds add two clubs by 3 p.m. Del Monte, the oldest course in continuous operation west of the Mississippi, charges $150 to $200 and offers the peninsula's friendliest resort round with none of the intimidation. All three book through the same resort system with similar windows. Twilight rates at Spanish Bay and Del Monte cut 25 to 35 percent after 2 p.m. — the light on the dunes at 5 p.m. beats the morning anyway. Pair Spyglass morning with Spanish Bay twilight for the two-round day that costs less than a single Pebble round.</p>
 <h2>Pacific Grove and Non-Golf Days</h2>
@@ -88,14 +88,14 @@
 <ol><li>What is the booking window for the round you care most about?</li><li>Does that course require a caddie, and is that included?</li><li>Is there a replay or same-stay rate for a second round?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.pebblebeach.com/" target="_blank" rel="noopener nofollow">Pebble Beach Company</a></li></ul>
 <p>If the trip has a spare afternoon, <a href="carmel-by-the-sea.html">Carmel-by-the-Sea</a> is a short drive from the peninsula and works as a slow half-day: the village, the beach, and Point Lobos if you arrive early enough for the car park.</p>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
-<li><a href="san-francisco-guide.html">San Francisco</a> &mdash; 2h&ndash;2h30 · the wharf, the bridge and walkable neighbourhoods</li>
+<li><a href="san-francisco-guide.html">San Francisco</a> &mdash; 2h&ndash;2h30 · the wharf, the bridge and walkable neighborhoods</li>
 <li><a href="santa-cruz-guide.html">Santa Cruz</a> &mdash; 45&ndash;60 min · boardwalk, surf and redwoods behind the town</li>
 <li><a href="carmel-by-the-sea.html">Carmel-by-the-Sea</a> &mdash; 15&ndash;20 min · a walkable village, a beach and Point Lobos</li>
 <li><a href="pebble-beach-guide.html">Pebble Beach</a> &mdash; 15&ndash;20 min · the most famous tee time in the country</li>
@@ -132,16 +132,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

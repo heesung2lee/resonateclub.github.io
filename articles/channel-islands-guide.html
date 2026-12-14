@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://resonateclub.com/articles/channel-islands-guide.html">
 <title>Channel Islands Guide: Santa Cruz, Anacapa &amp; Marine Life</title>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Channel Islands National Park Guide: Santa Cruz, Anacapa &amp; Marine Life","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-08-29"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Channel Islands National Park Guide: Santa Cruz, Anacapa & Marine Life","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-08-29"}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is this guide up to date?","acceptedAnswer":{"@type":"Answer","text":"GoldenPath Guide articles are reviewed and updated regularly. Always confirm hours, prices, and policies with official sources before travel."}},
@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Channel Islands Guide: Santa Cruz, Anacapa &amp; Marine Life">
 <meta property="og:description" content="Explore Channel Islands National Park, the Galapagos of North America.">
-<meta property="og:image" content="../images/channel-islands-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/channel-islands-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/channel-islands-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Channel Islands Guide: Santa Cruz, Anacapa &amp; Marine Life">
 <meta name="twitter:description" content="Explore Channel Islands National Park, the Galapagos of North America.">
-<meta name="twitter:image" content="../images/channel-islands-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/channel-islands-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -79,19 +79,19 @@
 
 <h2>This is a reserved trip, not a spontaneous one</h2>
 <p>The islands are a national park with no casual access. Everything depends on a boat reservation and a sea state.</p>
-<ul><li><b>Suits</b> travellers who will book transport first and build the day around it.</li><li><b>Does not suit</b> anyone adding the islands as an afternoon. The crossing alone takes most of a morning.</li><li><b>Goes wrong</b> when weather cancels the crossing after lodging is booked. Build a land-based alternative into the trip.</li></ul>
+<ul><li><b>Suits</b> travelers who will book transport first and build the day around it.</li><li><b>Does not suit</b> anyone adding the islands as an afternoon. The crossing alone takes most of a morning.</li><li><b>Goes wrong</b> when weather cancels the crossing after lodging is booked. Build a land-based alternative into the trip.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Is the ferry operator taking bookings for your date?</li><li>Which island suits your time — the shortest crossing or the longest walk?</li><li>What is the cancellation policy if the sea state turns?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.nps.gov/chis/index.htm" target="_blank" rel="noopener nofollow">National Park Service — Channel Islands</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
 <li><a href="santa-barbara-guide.html">Santa Barbara</a> &mdash; 30&ndash;40 min · Spanish architecture and an urban wine trail</li>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 1h15&ndash;2h · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 1h15&ndash;2h · the basin&rsquo;s centers and how to move between them</li>
 <li><a href="malibu.html">Malibu</a> &mdash; 1h&ndash;1h30 · twenty-one miles of coast on one road</li>
 </ul>
 <p>A trip that adds one of these is usually better than a trip that adds a fourth day in the same place.</p>
@@ -115,16 +115,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

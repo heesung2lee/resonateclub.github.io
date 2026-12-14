@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Santa Monica: Beach, Pier &amp; Palisades">
 <meta property="og:description" content="Santa Monica guide: the pier and solar Ferris wheel, Route 66's end sign, Third Street Promenade, farmers markets, the 22-mile beach bike trail and">
-<meta property="og:image" content="../images/santa-monica-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/santa-monica-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/santa-monica-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Santa Monica: Beach, Pier &amp; Palisades">
 <meta name="twitter:description" content="Santa Monica guide: the pier and solar Ferris wheel, Route 66's end sign, Third Street Promenade, farmers markets, the 22-mile beach bike trail and">
-<meta name="twitter:image" content="../images/santa-monica-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/santa-monica-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -40,7 +40,7 @@
 <div class="cat">Destinations</div><h1>Santa Monica: Beach, Pier &amp; Palisades</h1>
 <div class="meta">Updated AUGUST 2026 · GoldenPath Guide</div> <span class="byline">By <a href="/author.html" rel="author">H.S. Lee</a></span><br><img width="1920" height="1920" src="../images/santa-monica-guide.webp" alt="Santa Monica Pier and Ferris wheel over the Pacific" loading="lazy">
 
-<p>At the far western edge of Los Angeles, Santa Monica is the archetype of California beach culture. With sun that makes you grin wider than a mini basketball, an endless Pacific horizon, and a city that&rsquo;s walkable, tasty and famously car-optional, it&rsquo;s a living textbook of Southern California seaside life. The air carries that soft, grey marine layer first thing, and the Pacific sits pale and glassy until the afternoon sun finds it.</p>
+<p>At the far western edge of Los Angeles, Santa Monica is the archetype of California beach culture. With sun that makes you grin wider than a mini basketball, an endless Pacific horizon, and a city that&rsquo;s walkable, tasty and famously car-optional, it&rsquo;s a living textbook of Southern California seaside life. The air carries that soft, gray marine layer first thing, and the Pacific sits pale and glassy until the afternoon sun finds it.</p>
 <p class="note-checked"><b>About the figures on this page.</b> Prices and hours were checked in December 2026 and change over time. Where a number is given as a range it reflects what visitors usually pay, not a quote. Confirm on the venue’s own page before you book.</p>
 
 
@@ -81,14 +81,14 @@
 <ol><li>Is the pier area under any construction or event closure on your dates?</li><li>What are the current ride and aquarium opening hours — they are shorter than the pier itself?</li><li>Can you park once and walk, or will you need the car twice in a day?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.santamonica.com/" target="_blank" rel="noopener nofollow">Santa Monica Travel &amp; Tourism</a></li></ul>
 <p>Heading north out of Santa Monica, the same highway becomes <a href="malibu.html">Malibu</a> within a few minutes. If you have a car, the two work as one day rather than two.</p>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 25&ndash;40 min · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 25&ndash;40 min · the basin&rsquo;s centers and how to move between them</li>
 <li><a href="malibu.html">Malibu</a> &mdash; 25&ndash;40 min · twenty-one miles of coast on one road</li>
 <li><a href="pasadena-guide.html">Pasadena</a> &mdash; 45&ndash;70 min · Old Town, the Arroyo and the Rose Bowl</li>
 </ul>
@@ -113,16 +113,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

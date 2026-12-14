@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Destinations: A Complete Travel Guide">
 <meta property="og:description" content="From the Pacific Coast Highway and San Diego to Lake Tahoe, Yosemite and the redwoods, this California destinations guide covers the state's">
-<meta property="og:image" content="../images/bixby-creek-bridge.webp">
+<meta property="og:image" content="https://resonateclub.com/images/bixby-creek-bridge.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/all-destinations.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Destinations: A Complete Travel Guide">
 <meta name="twitter:description" content="From the Pacific Coast Highway and San Diego to Lake Tahoe, Yosemite and the redwoods, this California destinations guide covers the state's">
-<meta name="twitter:image" content="../images/bixby-creek-bridge.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/bixby-creek-bridge.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -135,7 +135,7 @@
 <ul>
 <li><a href="bay-area-and-north-coast.html">Bay Area &amp; North Coast</a> — San Francisco, Santa Cruz, Monterey, Carmel, Napa and the Mendocino coast.</li>
 <li><a href="central-coast-california.html">Central Coast</a> — Monterey to Santa Barbara: Big Sur, San Luis Obispo, Paso Robles and the whale coast.</li>
-<li><a href="los-angeles-and-orange-county.html">Los Angeles &amp; Orange County</a> — The basin as a set of centres, plus Santa Monica, Malibu, Pasadena and Laguna.</li>
+<li><a href="los-angeles-and-orange-county.html">Los Angeles &amp; Orange County</a> — The basin as a set of centers, plus Santa Monica, Malibu, Pasadena and Laguna.</li>
 <li><a href="san-diego-and-the-south.html">San Diego &amp; the South</a> — La Jolla, Balboa Park, Temecula wine country and the islands offshore.</li>
 <li><a href="california-desert.html">California Desert</a> — Palm Springs, Joshua Tree, Coachella and Death Valley.</li>
 <li><a href="sierra-nevada-and-mountains.html">Sierra Nevada &amp; Mountains</a> — Yosemite, Sequoia and Kings Canyon, Lake Tahoe and Mammoth.</li>
@@ -189,16 +189,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

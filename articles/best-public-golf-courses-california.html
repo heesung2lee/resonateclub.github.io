@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Best Public Golf Courses in California">
 <meta property="og:description" content="A practical guide to the best-value public golf courses in California by region, with a comparison table of difficulty, cost and design to help you">
-<meta property="og:image" content="../images/best-public-golf-courses-california.webp">
+<meta property="og:image" content="https://resonateclub.com/images/best-public-golf-courses-california.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/best-public-golf-courses-california.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Best Public Golf Courses in California">
 <meta name="twitter:description" content="A practical guide to the best-value public golf courses in California by region, with a comparison table of difficulty, cost and design to help you">
-<meta name="twitter:image" content="../images/best-public-golf-courses-california.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/best-public-golf-courses-california.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -102,7 +102,7 @@
 <ol><li>Is the rate quoted per player, per cart, or per group?</li><li>Does the course aerate or overseed in your month? That changes the surface more than the ranking does.</li><li>How far ahead can you book, and does that fit your trip?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.scga.org/" target="_blank" rel="noopener nofollow">Southern California Golf Association</a></li></ul>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="torrey-pines-guide.html">Torrey Pines Guide</a><br><a href="pebble-beach-guide.html">Pebble Beach Guide</a></div>
 </article>
@@ -137,16 +137,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cypress Point Club">
 <meta property="og:description" content="Cypress Point Club — ranked the world's best course, on the cliffs of the Monterey Peninsula.">
-<meta property="og:image" content="../images/cypress-point-club.webp">
+<meta property="og:image" content="https://resonateclub.com/images/cypress-point-club.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/cypress-point-club.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cypress Point Club">
 <meta name="twitter:description" content="Cypress Point Club — ranked the world's best course, on the cliffs of the Monterey Peninsula.">
-<meta name="twitter:image" content="../images/cypress-point-club.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/cypress-point-club.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -78,13 +78,13 @@
 <p>September and October deliver the peninsula's calmest weather, with daytime highs near 70°F (21°C) and the least fog of the year. May brings the marine layer thickest, when morning rounds start gray and clear by noon. Nearby public golf sets the budget: Pacific Grove charges roughly $60–$75 for 18 holes, Spanish Bay around $300–$350, Spyglass Hill near $400–$450, and Pebble Beach above $600 with a cart fee on top. Monterey Regional Airport sits 15 minutes from Carmel, while San Francisco International runs about a 2-hour drive north. Reserve headline tee times 6–12 months ahead; Pacific Grove often holds same-week openings for flexible travelers.</p>
 
 <h2>The honest answer on access</h2>
-<p>Cypress Point is a private club. There is no visitor tee time, no public rate, and no waiting list for travellers.</p>
+<p>Cypress Point is a private club. There is no visitor tee time, no public rate, and no waiting list for travelers.</p>
 <ul><li><b>Access</b> comes through a member, and only through a member. Anything else advertised online should be treated with suspicion.</li><li><b>What you can do</b> is see the coastline. The 17-Mile Drive passes the property, and the shore path is the closest most visitors get.</li><li><b>What not to do</b> is build a trip around it. Plan the Monterey Peninsula for the courses you can book.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Instead, plan around</h3>
 <ol><li>If you are being offered access, who is the member, and what is the arrangement in writing?</li><li>Which Monterey Peninsula courses are actually bookable for your dates?</li><li>Is the 17-Mile Drive toll current, and where does it start?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.cypresspointclub.com/" target="_blank" rel="noopener nofollow">Cypress Point Club</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
@@ -125,16 +125,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

@@ -38,11 +38,11 @@
 <ul>
 <li><strong>Booking experience.</strong> Tee-time release windows, deposit rules, and the difference between the published rate and what you are charged.</li>
 <li><strong>Route reality.</strong> Drive times between courses and towns, taken from actual itineraries rather than straight-line distances.</li>
-<li><strong>Seasonal behaviour.</strong> Which months a coastal course is fogged in, when desert golf becomes uncomfortable, and when the wine country empties out.</li>
+<li><strong>Seasonal behavior.</strong> Which months a coastal course is fogged in, when desert golf becomes uncomfortable, and when the wine country empties out.</li>
 </ul>
 
 <h2>What I do not do</h2>
-<p>I do not take payment for a favourable mention, I do not rank courses by who offers a commission, and I do not publish a review of a place I have no basis for. When a page depends on a fact I cannot verify myself — an entry fee, an opening hour, a policy — the page says so and links to the operator.</p>
+<p>I do not take payment for a favorable mention, I do not rank courses by who offers a commission, and I do not publish a review of a place I have no basis for. When a page depends on a fact I cannot verify myself — an entry fee, an opening hour, a policy — the page says so and links to the operator.</p>
 
 <h2>Corrections</h2>
 <p>If a price or an hour on this site is wrong, tell me and it gets fixed. Email <a href="mailto:caltravelguide.contact@gmail.com">caltravelguide.contact@gmail.com</a> with the page and what changed.</p>
@@ -55,7 +55,7 @@
 <h2>Season, not just location</h2>
 <p>California is a state where the same course plays differently in four months of the year. Monterey in June is fog and a sweater; the same fairway in October is the photograph everyone expects. Palm Springs in July is a test of judgement. Napa on a harvest weekend is a different traffic problem from Napa in January. A guide that describes a place without a month is only half a guide, so most pages here carry seasonal notes rather than a single verdict.</p>
 
-<h2>Groups, not solo travellers</h2>
+<h2>Groups, not solo travelers</h2>
 <p>Much of the advice assumes a group: four players, mixed handicaps, one of whom wants the famous course and two of whom would rather not pay for it. That is the shape of most trips I plan, so the guides tend to cover the split — which round is worth the premium, which day is better spent somewhere that costs a fifth as much and is remembered longer.</p>
 
 <h2>What gets corrected fastest</h2>
@@ -79,16 +79,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

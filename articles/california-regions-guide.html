@@ -21,13 +21,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Regions: The 12 Areas of the State Explained">
 <meta property="og:description" content="California has twelve distinct regions and they do not behave alike. What each one is like, which months suit it, and how to plan around them.">
-<meta property="og:image" content="../images/california-regions-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-regions-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-regions-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The 12 Regions of California, Explained">
 <meta name="twitter:description" content="From fog-thick coastline to granite peaks and sun-baked desert, discover how each of California's twelve regions feels — the sounds, smells, and">
-<meta name="twitter:image" content="../images/california-regions-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-regions-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -41,7 +41,7 @@
 <div class="cat">Destinations</div><h1>California Regions: The 12 Areas of the State Explained</h1>
 <div class="meta">Updated AUGUST 2026 · GoldenPath Guide</div> <span class="byline">By <a href="/author.html" rel="author">H.S. Lee</a></span><br><img width="1080" height="720" src="../images/california-regions-guide.webp" alt="Dramatic California landscape showing coast, mountains, and desert" loading="lazy">
 
-<p>Close your eyes and let California come to you. It is the fizz of salt spray off a San Francisco pier, the hum of wind buffeting the dunes where the desert meets the sky. It is the smell of wet pine after a High Sierra rainstorm and the dry, dusty heat rising off a Joshua tree at sunset. Grab a handful of states and you have a handful of sounds, a handful of moods. California is not one thing — it is a dozen things wearing a single name, stacked side by side inside 160,000 square miles.</p>
+<p>Close your eyes and let California come to you. It is the fizz of salt spray off a San Francisco pier, the hum of wind buffeting the dunes where the desert meets the sky. It is the smell of wet pine after a High Sierra rainstorm and the dry, dusty heat rising off a Joshua tree at sunset. Listen closely and you get a handful of sounds, a handful of moods. California is not one thing — it is a dozen things wearing a single name, stacked side by side inside 160,000 square miles.</p>
 <p>The distance between them is the magic. Drive an hour north of Los Angeles and the freeway din leaks out into orange groves; push inland from the coast and fog gives way to golden light. Because the state is so compact and the climate so forgiving, almost every region can be a weekend trip — and that is exactly the point. This is a guide to how each region <i>feels</i>, because the facts tell you where to go, but the feeling explains why you remember it.</p>
 
 <h2>The Coastal Regions</h2>
@@ -66,7 +66,7 @@
 <h3>Yosemite &amp; Sierra Foothills</h3>
 <p>Gold-country towns hold the slow heat of late afternoons, oak trees casting long shadows over weathered barns. The foothills are a warm-up act — rolling, golden, gentle — before the granite theatre that swallows you whole.</p>
 
-<h3>Napa &amp; Sonoma Valley</h3>
+<h3>Napa &amp; Sonoma Valleys</h3>
 <p>Rows of vines stitched across sun-warmed hills, cabernet in the barrel, warm bread and olive oil on the table. There is a buzz here that is hard to name — the light through a wine-tasting room, the weight of a full glass. It feels indulgent, and that is rather the point.</p>
 
 <h3>Sacramento Valley</h3>
@@ -93,7 +93,7 @@
 <div style="margin-top:26px"><a class="btn" href="../index.html#categories">← Browse more California guides</a></div>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li></ul>
 
 <h2>The region decides the trip, not the city</h2>
@@ -121,16 +121,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

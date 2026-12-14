@@ -13,21 +13,17 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Sierra Nevada and the Mountains: Parks, Lakes and Ski Country","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this guide up to date?","acceptedAnswer":{"@type":"Answer","text":"GoldenPath Guide articles are reviewed and updated regularly. Always confirm hours, prices, and policies with official sources before travel."}},
-{"@type":"Question","name":"Does GoldenPath book trips?","acceptedAnswer":{"@type":"Answer","text":"No. GoldenPath Guide is an independent informational resource. We do not sell travel, make reservations, or act as a tour operator."}},
-{"@type":"Question","name":"How do I get to Catalina Island?","acceptedAnswer":{"@type":"Answer","text":"The Catalina Express ferry runs from Long Beach, San Pedro and Dana Point. There are also private boat and helicopter options."}},
-{"@type":"Question","name":"Is a day trip enough?","acceptedAnswer":{"@type":"Answer","text":"A day trip covers a lot, but an overnight stay lets you experience Avalon's relaxed evening pace, the beach clubs and the wildlife tours."}}]}</script>
+
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Sierra Nevada: Parks, Lakes and Ski Country">
 <meta property="og:description" content="Yosemite, Sequoia, Lake Tahoe and Mammoth: how the mountain destinations relate, when each works, and what has to be booked ahead.">
-<meta property="og:image" content="../images/catalina-harbor-1.webp">
+<meta property="og:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/sierra-nevada-and-mountains.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Sierra Nevada and the Mountains: Parks, Lakes and Ski Country">
 <meta name="twitter:description" content="The California mountains: Yosemite, Sequoia and Kings Canyon, Lake Tahoe, Mammoth and the ski resorts — how they relate, when each works, and what to book.">
-<meta name="twitter:image" content="../images/catalina-harbor-1.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/catalina-harbor-1.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -81,11 +77,11 @@
 <p>Adding a mountain stop to a coastal itinerary almost always means shortchanging one of them. Giving the mountains their own trip is the version that works.</p>
 <h2>Who the mountains suit, and how they go wrong</h2>
 <p>Elevation, bookings and a long drive decide these trips more than the scenery does.</p>
-<ul><li><b>Suits</b> travellers who will reserve entry, lodging or a pass before choosing dates.</li><li><b>Does not suit</b> a plan that adds a mountain day between two coastal days.</li><li><b>Goes wrong</b> in winter without chains, and in summer without an entry reservation.</li></ul>
+<ul><li><b>Suits</b> travelers who will reserve entry, lodging or a pass before choosing dates.</li><li><b>Does not suit</b> a plan that adds a mountain day between two coastal days.</li><li><b>Goes wrong</b> in winter without chains, and in summer without an entry reservation.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Does your date require a timed entry reservation, and when does it open?</li><li>Are chains or a 4WD required, and does your rental permit them?</li><li>How high will you sleep, and is the first day planned as a gentle one?</li></ol>
 <h2>Official sources</h2>
-<p>For hours, closures and booking rules, these are the authoritative pages — this page summarises and does not replace them.</p>
+<p>For hours, closures and booking rules, these are the authoritative pages — this page summarizes and does not replace them.</p>
 <ul><li><a href="https://www.nps.gov/yose/index.htm" target="_blank" rel="noopener nofollow">National Park Service — Yosemite</a></li><li><a href="https://www.nps.gov/seki/index.htm" target="_blank" rel="noopener nofollow">National Park Service — Sequoia &amp; Kings Canyon</a></li><li><a href="https://www.nps.gov/redw/index.htm" target="_blank" rel="noopener nofollow">National Park Service — Redwood</a></li><li><a href="https://www.mammothmountain.com/" target="_blank" rel="noopener nofollow">Mammoth Mountain</a></li></ul>
 
 <h2>The guides for this region</h2>
@@ -126,16 +122,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

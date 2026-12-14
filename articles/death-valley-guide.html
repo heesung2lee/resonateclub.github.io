@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://resonateclub.com/articles/death-valley-guide.html">
 <title>Death Valley Guide: Badwater Basin &amp; Zabriskie Point</title>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Death Valley National Park Guide: Badwater, Zabriskie Point &amp; More","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-09-27"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Death Valley National Park Guide: Badwater, Zabriskie Point & More","author":{"@type":"Person","name":"H.S. Lee","url":"https://resonateclub.com/author.html"},"publisher":{"@type":"Organization","name":"GoldenPath Guide"},"datePublished":"2026-08-01","dateModified":"2026-09-27"}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is this guide up to date?","acceptedAnswer":{"@type":"Answer","text":"GoldenPath Guide articles are reviewed and updated regularly. Always confirm hours, prices, and policies with official sources before travel."}},
@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Death Valley Guide: Badwater Basin &amp; Zabriskie Point">
 <meta property="og:description" content="Explore Death Valley National Park, the largest national park in the lower 48.">
-<meta property="og:image" content="../images/death-valley-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/death-valley-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/death-valley-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Death Valley Guide: Badwater Basin &amp; Zabriskie Point">
 <meta name="twitter:description" content="Explore Death Valley National Park, the largest national park in the lower 48.">
-<meta name="twitter:image" content="../images/death-valley-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/death-valley-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -83,12 +83,12 @@
 
 <h2>Heat is the planning constraint, not the scenery</h2>
 <p>Death Valley is a winter destination that happens to be open in summer. The season decides which walks are sensible.</p>
-<ul><li><b>Suits</b> travellers visiting between late autumn and early spring, with a car that has working air conditioning.</li><li><b>Does not suit</b> summer visits with long hikes, or anyone assuming phone coverage.</li><li><b>Goes wrong</b> when a short walk is attempted at midday. Distances that look trivial become medical events in heat.</li></ul>
+<ul><li><b>Suits</b> travelers visiting between late autumn and early spring, with a car that has working air conditioning.</li><li><b>Does not suit</b> summer visits with long hikes, or anyone assuming phone coverage.</li><li><b>Goes wrong</b> when a short walk is attempted at midday. Distances that look trivial become medical events in heat.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>What is the forecast high on your dates?</li><li>Have you carried more water than you think you need, per person?</li><li>Is your rental car rated for the grades and the heat?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.nps.gov/deva/index.htm" target="_blank" rel="noopener nofollow">National Park Service — Death Valley</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
@@ -119,16 +119,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

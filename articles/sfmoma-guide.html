@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="SFMOMA Guide: San Francisco's Modern Art Gem">
 <meta property="og:description" content="SFMOMA is San Francisco's modern art gem: seven floors, a living wall of 19,000 plants, photography center and free museum days.">
-<meta property="og:image" content="../images/sfmoma-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/sfmoma-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/sfmoma-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SFMOMA Guide: San Francisco's Modern Art Gem">
 <meta name="twitter:description" content="SFMOMA is San Francisco's modern art gem: seven floors, a living wall of 19,000 plants, photography center and free museum days.">
-<meta name="twitter:image" content="../images/sfmoma-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/sfmoma-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -79,13 +79,13 @@
 <ol><li>Is the museum open on your date?</li><li>Does the special exhibition need a separate timed ticket?</li><li>Where is the entrance for the floor you want to start on?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.sfmoma.org/" target="_blank" rel="noopener nofollow">SFMOMA official site</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places that pair naturally with this one, and what each is worth the detour for.</p>
 <ul>
-<li><a href="san-francisco-guide.html">San Francisco</a> &mdash; same city · the wharf, the bridge and walkable neighbourhoods</li>
+<li><a href="san-francisco-guide.html">San Francisco</a> &mdash; same city · the wharf, the bridge and walkable neighborhoods</li>
 <li><a href="cherry-blossom-festival-california.html">Cherry Blossom Festival</a> &mdash; 20&ndash;30 min · a Japantown weekend in spring</li>
 </ul>
 <p>A trip that adds one of these is usually better than a trip that adds a fourth day in the same place.</p>
@@ -109,16 +109,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

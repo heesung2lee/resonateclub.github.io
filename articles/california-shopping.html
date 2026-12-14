@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="California Shopping: Rodeo Drive, The Grove &amp; Union Square">
 <meta property="og:description" content="California shopping guide: Rodeo Drive, Melrose, The Grove, 3rd Street Promenade, Union Square, South Coast Plaza, El Paseo and Napa boutiques.">
-<meta property="og:image" content="../images/california-shopping.webp">
+<meta property="og:image" content="https://resonateclub.com/images/california-shopping.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/california-shopping.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="California Shopping: Rodeo Drive, The Grove &amp; Union Square">
 <meta name="twitter:description" content="California shopping guide: Rodeo Drive, Melrose, The Grove, 3rd Street Promenade, Union Square, South Coast Plaza, El Paseo and Napa boutiques.">
-<meta name="twitter:image" content="../images/california-shopping.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/california-shopping.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -45,7 +45,7 @@
 
 
 <h2>Los Angeles: Luxury &amp; Street Style</h2>
-<p>Los Angeles pairs high-end glamour with a laid-back street culture. <b>Rodeo Drive</b> in Beverly Hills is the global icon of luxury retail &mdash; a glittering stretch of window displays, boutiques and people-watching under the palm trees, where the fronds rattle gently overhead and the only hurry is in the traffic. For something buzziers and more accessible, <b>The Grove</b> is a beloved open-air shopping center with a Farm Market next door and a charming, village-like atmosphere. Over on <b>Melrose Avenue</b>, independent shops, vintage stores and murals capture the city&rsquo;s creative edge.</p>
+<p>Los Angeles pairs high-end glamour with a laid-back street culture. <b>Rodeo Drive</b> in Beverly Hills is the global icon of luxury retail &mdash; a glittering stretch of window displays, boutiques and people-watching under the palm trees, where the fronds rattle gently overhead and the only hurry is in the traffic. For something buzzier and more accessible, <b>The Grove</b> is a beloved open-air shopping center with a Farm Market next door and a charming, village-like atmosphere. Over on <b>Melrose Avenue</b>, independent shops, vintage stores and murals capture the city&rsquo;s creative edge.</p>
 <ul>
 <li><b>Rodeo Drive</b> — high-end fashion and designer flagships.</li>
 <li><b>The Grove</b> — pedestrian-friendly outdoor mall with a trolley and dining.</li>
@@ -87,7 +87,7 @@
 <ol><li>Which district matches the thing you came for?</li><li>Does the car park validate, and for how long?</li><li>Are the shops open late or closed early on your day?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitcalifornia.com/" target="_blank" rel="noopener nofollow">Visit California (state tourism office)</a></li></ul>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="los-angeles-guide.html">Los Angeles Guide</a><br><a href="san-francisco-guide.html">San Francisco Guide</a><br><a href="napa-vs-sonoma-wine.html">Napa vs Sonoma</a></div>
 </article>
@@ -109,16 +109,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

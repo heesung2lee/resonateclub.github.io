@@ -33,7 +33,7 @@
 <article class="post">
 <div class="cat">Index</div>
 <h1>All Articles</h1>
-<div class="meta">76 guides &middot; Updated 2026-10-27</div>
+<div class="meta">91 guides &middot; Updated 2026-10-27</div>
 <p>Every guide on GoldenPath Guide in one place. Browse by title, or use the category links above.</p>
 <ul class="artlist">
 <li><a href="/articles/5-day-southern-california-itinerary.html">5-Day Southern California Itinerary: Los Angeles to San Diego</a><span class="d">A day-by-day 5-day Southern California itinerary from Los Angeles to San Diego, covering Hollywood, Santa Monica, Orange County beaches, La Jolla</span></li>
@@ -146,16 +146,25 @@ style="background:#e0c168;color:#1a2740;border:0;border-radius:6px;padding:7px 1
 }catch(e){}})();
 </script>
 <script>
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pasadena: Old Town, Arroyo &amp; Rose Bowl">
 <meta property="og:description" content="Pasadena is LA's cultured neighborhood, home of the Rose Parade, Rose Bowl, Norton Simon Museum and Old Town shops.">
-<meta property="og:image" content="../images/pasadena-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/pasadena-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/pasadena-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pasadena: Old Town, Arroyo &amp; Rose Bowl">
 <meta name="twitter:description" content="Pasadena is LA's cultured neighborhood, home of the Rose Parade, Rose Bowl, Norton Simon Museum and Old Town shops.">
-<meta name="twitter:image" content="../images/pasadena-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/pasadena-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -40,7 +40,7 @@
 <div class="cat">Destinations</div><h1>Pasadena: Old Town, Arroyo &amp; Rose Bowl</h1>
 <div class="meta">Updated AUGUST 2026 · GoldenPath Guide</div> <span class="byline">By <a href="/author.html" rel="author">H.S. Lee</a></span><br><img width="854" height="1280" src="../images/pasadena-guide.webp" alt="Pasadena Rose Bowl stadium and San Gabriel Mountains" loading="lazy">
 
-<p>Set at the foot of the San Gabriel Mountains, just ten miles northeast of downtown Los Angeles, Pasadena is best known for the <b>Rose Parade</b> and the <b>Rose Bowl</b> — the two traditions that ring in every new year. But behind that parade-and-football legend lies a quieter, more refined city of top-tier museums, beautiful gardens, polished shopping, and a low-keyly good dining scene. It is the perfect place to exhale from the big-city rush. In the long afternoon light the streets go quiet and gold, and the shingled roofs of Old Town glow like something out of a picture book.</p>
+<p>Set at the foot of the San Gabriel Mountains, just ten miles northeast of downtown Los Angeles, Pasadena is best known for the <b>Rose Parade</b> and the <b>Rose Bowl</b> — the two traditions that ring in every new year. But behind that parade-and-football legend lies a quieter, more refined city of top-tier museums, beautiful gardens, polished shopping, and a quietly good dining scene. It is the perfect place to exhale from the big-city rush. In the long afternoon light the streets go quiet and gold, and the shingled roofs of Old Town glow like something out of a picture book.</p>
 <p class="note-checked"><b>About the figures on this page.</b> Prices and hours were checked in December 2026 and change over time. Where a number is given as a range it reflects what visitors usually pay, not a quote. Confirm on the venue’s own page before you book.</p>
 
 
@@ -77,13 +77,13 @@
 <ol><li>Is your visit on or near the parade date?</li><li>Which museums are closed on your weekday?</li><li>Where will the car sleep, and does the hotel charge for it?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.visitpasadena.com/" target="_blank" rel="noopener nofollow">Visit Pasadena</a></li></ul>
 
 <h2>What&rsquo;s nearby</h2>
 <p>These are the places within a short drive of here, and what each one is worth the detour for.</p>
 <ul>
-<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 20&ndash;30 min · the basin&rsquo;s centres and how to move between them</li>
+<li><a href="los-angeles-guide.html">Los Angeles</a> &mdash; 20&ndash;30 min · the basin&rsquo;s centers and how to move between them</li>
 <li><a href="santa-monica-guide.html">Santa Monica</a> &mdash; 45&ndash;70 min · pier, palisades and a walkable downtown</li>
 <li><a href="tcl-chinese-theatre.html">TCL Chinese Theatre</a> &mdash; 30&ndash;45 min · the forecourt of stars on Hollywood Boulevard</li>
 </ul>
@@ -108,16 +108,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');

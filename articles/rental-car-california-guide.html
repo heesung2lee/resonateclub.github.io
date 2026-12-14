@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rental Car California Guide: Insurance, Tolls &amp; Driving Tips">
 <meta property="og:description" content="Renting a car in California explained. Learn about insurance coverage, fastrak and tolls, minimum driving age, child seats and top road-trip">
-<meta property="og:image" content="../images/rental-car-california-guide.webp">
+<meta property="og:image" content="https://resonateclub.com/images/rental-car-california-guide.webp">
 <meta property="og:url" content="https://resonateclub.com/articles/rental-car-california-guide.html">
 <meta property="og:site_name" content="GoldenPath Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rental Car California Guide: Insurance, Tolls &amp; Driving Tips">
 <meta name="twitter:description" content="Renting a car in California explained. Learn about insurance coverage, fastrak and tolls, minimum driving age, child seats and top road-trip">
-<meta name="twitter:image" content="../images/rental-car-california-guide.webp">
+<meta name="twitter:image" content="https://resonateclub.com/images/rental-car-california-guide.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 </head>
@@ -91,12 +91,12 @@
 
 <h2>Insurance and tolls are the two surprises</h2>
 <p>The rental counter is where a cheap rate becomes an expensive one. Both surprises are avoidable before you arrive.</p>
-<ul><li><b>Suits</b> travellers who check what their own card or policy already covers before the counter.</li><li><b>Does not suit</b> anyone accepting the first insurance offer to end the conversation.</li><li><b>Goes wrong</b> on toll roads, where a missed transponder becomes a rental company fee.</li></ul>
+<ul><li><b>Suits</b> travelers who check what their own card or policy already covers before the counter.</li><li><b>Does not suit</b> anyone accepting the first insurance offer to end the conversation.</li><li><b>Goes wrong</b> on toll roads, where a missed transponder becomes a rental company fee.</li></ul>
 <h3 style="font-size:16px;margin:22px 0 6px">Check before you go</h3>
 <ol><li>Does your own insurance or card already cover the rental?</li><li>Does the car have a toll transponder, and what does it cost per day?</li><li>Are chains permitted on this vehicle if your route needs them?</li></ol>
 
 <h2>Official sources</h2>
-<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarises and does not replace them.</p>
+<p>For opening hours, closures, fees and booking rules, these are the authoritative pages — this guide summarizes and does not replace them.</p>
 <ul><li><a href="https://www.dmv.ca.gov/" target="_blank" rel="noopener nofollow">California DMV</a></li></ul>
 <div class="tip"><b>Related guides on GoldenPath</b><br><a href="packing-for-california.html">Packing For California</a><br><a href="best-time-to-visit-california.html">Best Time to Visit California</a></div>
 </article>
@@ -118,16 +118,25 @@
 // Dropdown: pointer devices open on hover; touch opens on first tap.
 // In-page scroll that also moves focus and records the hash.
 
+document.addEventListener('touchstart',function(e){
+  var drop=e.target.closest('.has-drop');
+  if(!drop) return;
+  var trigger=e.target.closest('a');
+  if(!trigger || trigger.parentElement!==drop) return;
+  if(drop.classList.contains('open')) return;
+  e.preventDefault();
+  document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
+  drop.classList.add('open');
+  drop.dataset.touchOpened='1';
+},{passive:false});
 document.addEventListener('click',function(e){
   var drop=e.target.closest('.has-drop');
   document.querySelectorAll('.has-drop').forEach(function(d){ if(d!==drop) d.classList.remove('open'); });
   if(!drop) return;
   var trigger=e.target.closest('a');
   var isTopLevel=trigger && trigger.parentElement===drop;
-  var coarse=window.matchMedia && window.matchMedia('(hover: none)').matches;
-  if(isTopLevel && coarse && !drop.classList.contains('open')){
-    e.preventDefault();
-    drop.classList.add('open');
+  if(isTopLevel && drop.dataset.touchOpened==='1'){
+    delete drop.dataset.touchOpened;
     return;
   }
   drop.classList.add('open');
