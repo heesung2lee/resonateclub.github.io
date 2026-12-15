@@ -19,3 +19,6 @@ _internal/
 _*.json
 *.sh
 *.md
+
+# stray files
+/typescript
