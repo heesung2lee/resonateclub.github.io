@@ -51,7 +51,7 @@ nav.catbar a:first-child{padding-left:2px}
 .card .meta{font-size:12.5px;color:#5d6b7a;margin-top:14px;font-weight:600}
 .card .meta:after{content:" →";color:var(--gold)}
 h2.stitle{margin:0 0 16px;padding:0 0 8px;border-bottom:2px solid var(--line);color:var(--navy);font-size:22px;letter-spacing:.02em}
-h2.stitle small{font-size:13px;color:#97a2ae;font-weight:400;margin-left:8px}
+h2.stitle small{font-size:13px;color:#5d6b7a;font-weight:400;margin-left:8px}
 /* sidebar */
 .side h4{font-size:13px;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;margin:0 0 12px;border-bottom:2px solid var(--gold);padding-bottom:6px}
 .side .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:22px}
@@ -64,7 +64,7 @@ h2.stitle small{font-size:13px;color:#97a2ae;font-weight:400;margin-left:8px}
 article.post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 26px;margin-bottom:28px}
 article.post .cat{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--gold);text-transform:uppercase}
 article.post h1{font-size:30px;line-height:1.25;color:var(--navy);margin:8px 0 6px}
-article.post .meta{font-size:13px;color:#97a2ae;margin-bottom:20px}
+article.post .meta{font-size:13px;color:#5d6b7a;margin-bottom:20px}
 article.post h2{font-size:22px;color:var(--navy);margin:28px 0 10px;border-left:4px solid var(--gold);padding-left:12px}
 article.post h3{font-size:17px;color:var(--navy);margin:20px 0 8px}
 article.post p{margin:14px 0;font-size:16px}
@@ -83,9 +83,9 @@ td{background:#fff}
 tr:nth-child(even) td{background:#f8f9fb}
 /* callout */
 .tip{background:#fbf7ec;border:1px solid #ecd9a8;border-radius:10px;padding:16px 20px;margin:22px 0}
-.tip b{color:#a8842c}
+.tip b{color:#7a5f18}
 /* breadcrumb */
-.crumbs{font-size:12.5px;color:#97a2ae;margin-bottom:16px}
+.crumbs{font-size:12.5px;color:#5d6b7a;margin-bottom:16px}
 .crumbs a{color:#6b7885}
 .crumbs a:hover{color:var(--navy)}
 /* footer */
@@ -131,3 +131,6 @@ nav.catbar .dropdown a b{color:var(--navy)}
 footer a{display:inline-block;min-height:24px;line-height:24px}
 footer h3{margin:0 0 8px}
 #cknote button{min-height:32px}
+
+/* anchor targets must clear the sticky nav */
+[id]{scroll-margin-top:60px}
